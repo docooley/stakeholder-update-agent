@@ -1,56 +1,78 @@
-# Overview of the Declarative Agent template
+# Foundations Stakeholder Update Agent
 
-With the declarative agent, you can build a custom version of Copilot that can be used for specific scenarios, such as for specialized knowledge, implementing specific processes, or simply to save time by reusing a set of AI prompts. For example, a grocery shopping Copilot declarative agent can be used to create a grocery list based on a meal plan that you send to Copilot.
+A **Declarative Agent** for M365 Copilot that automates monthly leadership team (LT) updates by pulling from multiple data sources and outputting a structured update to a Loop page.
 
-## Get started with the template
+## Architecture
 
-> **Prerequisites**
->
-> To run this app template in your local dev machine, you will need:
->
-> - [Node.js](https://nodejs.org/), supported versions: 18, 20, 22
-> - A [Microsoft 365 account for development](https://docs.microsoft.com/microsoftteams/platform/toolkit/accounts).
-> - [Teams Toolkit Visual Studio Code Extension](https://aka.ms/teams-toolkit) version 5.0.0 and higher or [Teams Toolkit CLI](https://aka.ms/teamsfx-toolkit-cli)
-> - [Microsoft 365 Copilot license](https://learn.microsoft.com/microsoft-365-copilot/extensibility/prerequisites#prerequisites)
+```
+User (BizChat/Teams) → Declarative Agent
+                          ├─ WorkIQ Plugin       → Meeting notes, Teams messages, documents
+                          ├─ ADO-Flow Plugin     → Work item status, sprint data
+                          ├─ Loop Pages Plugin   → Read raw notes + Write formatted output
+                          └─ System Prompt       → Workflow, template, tone/style
+```
 
-![image](https://github.com/user-attachments/assets/e1c2a3b3-2e59-4e9b-8335-19315e92ba30)
+## How It Works
 
-1. First, select the Teams Toolkit icon on the left in the VS Code toolbar.
-2. In the Account section, sign in with your [Microsoft 365 account](https://docs.microsoft.com/microsoftteams/platform/toolkit/accounts) if you haven't already.
-3. Create Teams app by clicking `Provision` in "Lifecycle" section.
-4. Select `Preview in Copilot (Edge)` or `Preview in Copilot (Chrome)` from the launch configuration dropdown.
-5. Once the Copilot app is loaded in the browser, click on the "…" menu and select "Copilot chats". You will see your declarative agent on the right rail. Clicking on it will change the experience to showcase the logo and name of your declarative agent.
-6. Ask a question to your declarative agent and it should respond based on the instructions provided.
+1. **You trigger** the agent from M365 Copilot Chat: *"Generate my monthly update"*
+2. **Agent reads raw notes** from your collaborative Loop page (primary grounding context)
+3. **Agent gathers meeting context** via WorkIQ (Teams meetings, messages, docs)
+4. **Agent pulls work item status** via ADO-Flow (Azure DevOps)
+5. **Agent synthesizes** everything into a structured update using the template
+6. **Agent writes** the formatted update to your output Loop page
 
-## What's included in the template
+## Prerequisites
 
-| Folder       | Contents                                                                                 |
-| ------------ | ---------------------------------------------------------------------------------------- |
-| `.vscode`    | VSCode files for debugging                                                               |
-| `appPackage` | Templates for the Teams application manifest, the GPT manifest and the API specification |
-| `env`        | Environment files                                                                        |
+- [Node.js](https://nodejs.org/) 18+
+- [Microsoft 365 Copilot license](https://learn.microsoft.com/microsoft-365-copilot/extensibility/prerequisites#prerequisites)
+- [Teams Toolkit VS Code Extension](https://aka.ms/teams-toolkit) or [CLI](https://aka.ms/teamsfx-toolkit-cli)
+- Access to Azure DevOps, Teams, and Loop
 
-The following files can be customized and demonstrate an example implementation to get you started.
+## Quick Start
 
-| File                               | Contents                                                                     |
-| ---------------------------------- | ---------------------------------------------------------------------------- |
-| `appPackage/declarativeAgent.json` | Define the behaviour and configurations of the declarative agent.            |
-| `appPackage/manifest.json`         | Teams application manifest that defines metadata for your declarative agent. |
+1. **Configure MCP servers** — see [ADO MCP Setup](docs/ado-mcp-setup.md) and [Devtunnel Setup](docs/devtunnel-setup.md)
+2. **Set environment variables** in `env/.env.dev`:
+   - `WORKIQ_MCP_SERVER_URL` — WorkIQ MCP server endpoint
+   - `ADO_MCP_SERVER_URL` — Azure DevOps MCP server endpoint
+   - `LOOP_MCP_SERVER_URL` — Loop Pages MCP server endpoint
+3. **Provision**: `teamsapp provision --env dev`
+4. **Test**: Open M365 Copilot Chat → find "Foundations Update" agent → *"Generate my monthly update"*
 
-The following are Teams Toolkit specific project files. You can [visit a complete guide on Github](https://github.com/OfficeDev/TeamsFx/wiki/Teams-Toolkit-Visual-Studio-Code-v5-Guide#overview) to understand how Teams Toolkit works.
+## Project Structure
 
-| File           | Contents                                                                                                                                  |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `teamsapp.yml` | This is the main Teams Toolkit project file. The project file defines two primary things: Properties and configuration Stage definitions. |
+| Path | Description |
+|------|-------------|
+| `appPackage/declarativeAgent.json` | Agent config — name, instructions, plugin references |
+| `appPackage/instruction.txt` | System prompt — workflow, output template, guidelines |
+| `appPackage/manifest.json` | Teams app manifest |
+| `appPackage/plugins/workiqPlugin.json` | WorkIQ MCP plugin manifest |
+| `appPackage/plugins/adoFlowPlugin.json` | ADO-Flow MCP plugin manifest |
+| `appPackage/plugins/loopPagesPlugin.json` | Loop Pages MCP plugin manifest |
+| `docs/ado-mcp-setup.md` | ADO MCP server installation guide |
+| `docs/devtunnel-setup.md` | Dev tunnel setup for local testing |
+| `env/.env.dev` | Environment variables (MCP URLs, Loop page IDs) |
+| `teamsapp.yml` | Teams Toolkit lifecycle config |
 
-## Extend the template
+## Update Template
 
-- [Add conversation starters](https://learn.microsoft.com/microsoft-365-copilot/extensibility/build-declarative-agents?tabs=ttk&tutorial-step=3): Conversation starters are hints that are displayed to the user to demonstrate how they can get started using the declarative agent.
-- [Add web content](https://learn.microsoft.com/microsoft-365-copilot/extensibility/build-declarative-agents?tabs=ttk&tutorial-step=4) for the ability to search web information.
-- [Add OneDrive and SharePoint content](https://learn.microsoft.com/microsoft-365-copilot/extensibility/build-declarative-agents?tabs=ttk&tutorial-step=5) as grounding knowledge for the agent.
-- [Add Microsoft Graph connectors content](https://learn.microsoft.com/microsoft-365-copilot/extensibility/build-declarative-agents?tabs=ttk&tutorial-step=6) to ground agent with enterprise knowledge.
-- [Add API plugins](https://learn.microsoft.com/microsoft-365-copilot/extensibility/build-declarative-agents?tabs=ttk&tutorial-step=7) for agent to interact with REST APIs.
+The default output format (customizable in `instruction.txt`):
 
-## Addition information and references
+- **Highlights** — Key accomplishments and wins
+- **In Progress** — Major workstreams and status
+- **Risks & Blockers** — Items needing LT attention
+- **Asks** — Requests for support or decisions
+- **Looking Ahead** — Next month priorities
 
-- [Declarative agents for Microsoft 365](https://aka.ms/teams-toolkit-declarative-agent)
+## Future: LT Consumer Views (Phase 5)
+
+Individual LT members will be able to extract personalized summaries:
+- Dave: *"Show me just the OKR status"*
+- Michael: *"What's the technical direction?"*
+
+Options under consideration: Copilot Space, parameterized agent lens, or per-member config.
+
+## References
+
+- [Declarative Agents for M365 Copilot](https://aka.ms/teams-toolkit-declarative-agent)
+- [Build Declarative Agents with MCP](https://devblogs.microsoft.com/microsoft365dev/build-declarative-agents-for-microsoft-365-copilot-with-mcp/)
+- [Azure DevOps MCP Server](https://github.com/microsoft/azure-devops-mcp)
