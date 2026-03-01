@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v1.2/schema.json",
+  "schema_version": "v1.2",
+  "name_for_human": "ADO-Flow - Azure DevOps Work Items",
+  "description_for_human": "Pulls work item status, sprint progress, and recent updates from Azure DevOps.",
+  "description_for_model": "Use this plugin to retrieve Azure DevOps work item data for the Foundations team. Query this to get current work item status, recent completions, in-progress items, blockers, and sprint progress. Useful for populating the 'In Progress', 'Highlights', and 'Risks & Blockers' sections of the LT update.",
+  "runtime": {
+    "type": "RemoteMCPServer",
+    "url": "${{ADO_MCP_SERVER_URL}}"
+  },
+  "capabilities": {
+    "conversation_starters": [
+      {
+        "text": "What work items were completed this sprint?"
+      },
+      {
+        "text": "Show me blocked or at-risk items for Foundations"
+      }
+    ]
+  }
+}

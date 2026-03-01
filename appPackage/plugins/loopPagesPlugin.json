@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v1.2/schema.json",
+  "schema_version": "v1.2",
+  "name_for_human": "Loop Pages - Notes & Output",
+  "description_for_human": "Reads raw notes from a collaborative Loop page and writes the formatted update to an output Loop page.",
+  "description_for_model": "Use this plugin for two purposes: (1) READ the user's collaborative raw notes Loop page to get the primary grounding context and seed material for the update. Always read raw notes FIRST before gathering other data. (2) WRITE the final formatted update to the designated output Loop page. The raw notes Loop page ID and output Loop page ID are configured via environment variables.",
+  "runtime": {
+    "type": "RemoteMCPServer",
+    "url": "${{LOOP_MCP_SERVER_URL}}"
+  },
+  "capabilities": {
+    "conversation_starters": [
+      {
+        "text": "Read my raw notes for this month's update"
+      },
+      {
+        "text": "Write the update to my output Loop page"
+      }
+    ]
+  }
+}

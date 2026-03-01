@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v1.2/schema.json",
+  "schema_version": "v1.2",
+  "name_for_human": "WorkIQ - Workplace Intelligence",
+  "description_for_human": "Pulls context from Teams meetings, messages, and shared documents relevant to the Foundations area.",
+  "description_for_model": "Use this plugin to retrieve context from the user's recent Teams meetings (transcripts, key decisions, action items), Teams messages, and shared documents. Query this when gathering workplace intelligence for the monthly LT update.",
+  "runtime": {
+    "type": "RemoteMCPServer",
+    "url": "${{WORKIQ_MCP_SERVER_URL}}"
+  },
+  "capabilities": {
+    "conversation_starters": [
+      {
+        "text": "What were the key decisions from my recent meetings?"
+      },
+      {
+        "text": "Summarize recent Teams discussions about Foundations"
+      }
+    ]
+  }
+}

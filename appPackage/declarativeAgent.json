@@ -4,5 +4,18 @@
     "name": "Foundations Stakeholder Update",
     "description": "Generates monthly LT updates by pulling from meeting notes, ADO work items, and raw notes, then outputting to a Loop page.",
     "instructions": "$[file('instruction.txt')]",
-    "actions": []
+    "actions": [
+        {
+            "id": "workiqPlugin",
+            "file": "plugins/workiqPlugin.json"
+        },
+        {
+            "id": "adoFlowPlugin",
+            "file": "plugins/adoFlowPlugin.json"
+        },
+        {
+            "id": "loopPagesPlugin",
+            "file": "plugins/loopPagesPlugin.json"
+        }
+    ]
 }
