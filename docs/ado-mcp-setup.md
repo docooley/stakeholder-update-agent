@@ -10,18 +10,18 @@ This guide walks through setting up the Azure DevOps MCP server for use with the
 
 ## Option 1: Use the Official Microsoft ADO MCP Server
 
-The official server is available as an npm package: `@microsoft/azure-devops`
+The official server is available as an npm package: `@azure-devops/mcp`
 
 ### Install
 
 ```bash
-npm install -g @microsoft/azure-devops
+npm install -g @azure-devops/mcp
 ```
 
 ### Run locally (stdio mode)
 
 ```bash
-npx @microsoft/azure-devops
+mcp-server-azuredevops <your-org-name> --authentication azcli --domains work
 ```
 
 ### Run as HTTP/SSE server (for remote access via devtunnel)

@@ -30,12 +30,14 @@ User (BizChat/Teams) → Declarative Agent
 
 ## Quick Start
 
-1. **Configure MCP servers** — see [ADO MCP Setup](docs/ado-mcp-setup.md) and [Devtunnel Setup](docs/devtunnel-setup.md)
-2. **Set environment variables** in `env/.env.dev`:
+1. **Open in VS Code**: `code C:\Users\docooley\projects\foundations-stakeholder-update`
+2. **Provision via Teams Toolkit extension** (CLI auth is blocked by org CA policy — see [Provisioning Guide](docs/provisioning-guide.md))
+3. **Configure MCP servers** — see [ADO MCP Setup](docs/ado-mcp-setup.md) and [Devtunnel Setup](docs/devtunnel-setup.md)
+4. **Set environment variables** in `env/.env.dev`:
    - `WORKIQ_MCP_SERVER_URL` — WorkIQ MCP server endpoint
    - `ADO_MCP_SERVER_URL` — Azure DevOps MCP server endpoint
    - `LOOP_MCP_SERVER_URL` — Loop Pages MCP server endpoint
-3. **Provision**: `teamsapp provision --env dev`
+3. **Provision**: Open in VS Code → Teams Toolkit sidebar → Provision (see [Provisioning Guide](docs/provisioning-guide.md))
 4. **Test**: Open M365 Copilot Chat → find "Foundations Update" agent → *"Generate my monthly update"*
 
 ## Project Structure
