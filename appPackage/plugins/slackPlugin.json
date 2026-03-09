@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v1.2/schema.json",
+  "schema_version": "v1.2",
+  "name_for_human": "Slack - Team Communications",
+  "description_for_human": "Searches Slack channels and threads for relevant discussions, decisions, and announcements.",
+  "description_for_model": "Use this plugin to search Slack for relevant team discussions, decisions, announcements, and context. Query this when gathering communications context for the update. Use the profile's configured Slack channels and search queries to scope the search. Look for key decisions, blockers raised, celebrations shared, and important announcements from the lookback period.",
+  "runtime": {
+    "type": "RemoteMCPServer",
+    "url": "${{SLACK_MCP_SERVER_URL}}"
+  },
+  "capabilities": {
+    "conversation_starters": [
+      {
+        "text": "Search Slack for recent team discussions"
+      },
+      {
+        "text": "Find Slack messages about project blockers"
+      }
+    ]
+  }
+}

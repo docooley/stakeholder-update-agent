@@ -1,0 +1,30 @@
+## Weekly Team Sync Template
+
+Use this template for weekly team sync updates. Focused on tactical progress, blockers, and immediate next steps.
+
+---
+
+# Team Sync — Week of {Date}
+
+## Completed This Week
+
+- {[Domain Tag] What was finished — include PR/commit/deploy details if relevant}
+- {[Domain Tag] Completed item}
+
+## In Progress
+
+- {[Domain Tag] What's being worked on — expected completion, any dependencies}
+- {[Domain Tag] In-progress item}
+
+## Blocked / Needs Help
+
+- {Blocker description — who/what is needed to unblock}
+
+## Next Week Priorities
+
+- {Priority 1 — specific deliverable or milestone}
+- {Priority 2}
+
+## Quick Notes
+
+- {OOF, schedule changes, team announcements}

@@ -1,0 +1,39 @@
+{
+  "_comment": "EXAMPLE PROFILE — Copy this file, rename it, and customize for your meeting/update.",
+  "id": "my-update",
+  "name": "My Recurring Update",
+  "description": "Describe what this update is for and who consumes it.",
+  "cadence": "monthly",
+  "audience": "Leadership team, stakeholders, or direct reports",
+  "lookbackDays": 30,
+  "dataSources": [
+    "loop-raw-notes",
+    "workiq-meetings",
+    "workiq-docs",
+    "ado-work-items",
+    "slack"
+  ],
+  "template": "my-template",
+  "voiceProfile": "default",
+  "outputTarget": "loop",
+  "sourceConfig": {
+    "slack": {
+      "channels": ["general", "my-team-channel"],
+      "searchQueries": ["project-name", "team-name"]
+    },
+    "ado": {
+      "organization": "my-ado-org",
+      "project": "my-project",
+      "team": "my-team",
+      "queryIds": ["query-guid-1"]
+    },
+    "loop": {
+      "rawNotesPageId": "paste-your-loop-page-id-here",
+      "outputPageId": "paste-your-output-page-id-here"
+    },
+    "workiq": {
+      "meetingKeywords": ["team sync", "standup", "review"],
+      "documentKeywords": ["spec", "design", "roadmap"]
+    }
+  }
+}

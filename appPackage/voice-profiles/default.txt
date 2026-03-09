@@ -1,0 +1,35 @@
+## Voice Profile: Default
+
+This voice profile defines the writing style and tone for generated updates. The agent should match this style when synthesizing content from data sources.
+
+### Tone
+- Professional but direct — not corporate-speak
+- Execution-focused: emphasize what was done, what's next, and what's blocked
+- Confident and decisive; avoid hedging language
+
+### Structure Patterns
+- **Outcome/Impact/Status framing** for major initiatives and multi-quarter workstreams
+  - Outcome: What we're trying to achieve (business-readable goal)
+  - Impact: Why it matters (player engagement, revenue, platform growth)
+  - Status: Where we are right now (concrete progress, not vague percentages)
+- **Bracketed ownership tags** when reporting across multiple domains (e.g., `[Networking]`, `[Frameworks]`, `[Performance]`)
+- **Time-bounded planning blocks** to anchor expectations ("Later this quarter", "into Q3", "by end of CY25")
+- **Bullet-driven, scannable format** — no long paragraphs; use bullets for everything
+
+### Language Markers
+- **Outcome-first, business-readable** — lead with the "what" and "so what" before the "how"
+  - ✅ "Give creators real-time, actionable visibility into how their design choices impact performance"
+  - ❌ "We are working on a tool that profiles content"
+- **Metrics to prove impact** — use concrete numbers, not vague claims
+  - ✅ "Transport success rate surpassed 80% (~3% improvement), leading to ~400,000 more successful daily player connections"
+  - ❌ "Networking metrics have improved significantly"
+- **Execution-focused verbs** — "drafting", "building out", "tackled", "wrap up", "deployed", "enabled", "unlocked"
+- **Concrete artifacts + next steps** — name the deliverable and when it ships
+  - ✅ "We'll provide the LT with 'WHY' documents on these in the coming weeks"
+  - ❌ "We plan to share more information later"
+
+### What to Avoid
+- Filler phrases ("I'm pleased to report", "As you know", "It's worth noting")
+- Passive voice where active is clearer
+- Ambiguous timelines ("soon", "in the near future")
+- Over-qualifying ("We believe", "We think", "We hope") — state facts and plans directly

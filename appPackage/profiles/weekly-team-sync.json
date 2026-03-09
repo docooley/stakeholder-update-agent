@@ -1,0 +1,37 @@
+{
+  "id": "weekly-team-sync",
+  "name": "Weekly Team Sync",
+  "description": "Weekly status update for direct team syncs. Focuses on tactical progress, blockers, and immediate next steps.",
+  "cadence": "weekly",
+  "audience": "Direct team members",
+  "lookbackDays": 7,
+  "dataSources": [
+    "loop-raw-notes",
+    "workiq-meetings",
+    "ado-work-items",
+    "slack"
+  ],
+  "template": "weekly-team-sync",
+  "voiceProfile": "default",
+  "outputTarget": "loop",
+  "sourceConfig": {
+    "slack": {
+      "channels": [],
+      "searchQueries": []
+    },
+    "ado": {
+      "organization": "",
+      "project": "",
+      "team": "",
+      "queryIds": []
+    },
+    "loop": {
+      "rawNotesPageId": "",
+      "outputPageId": ""
+    },
+    "workiq": {
+      "meetingKeywords": [],
+      "documentKeywords": []
+    }
+  }
+}

@@ -1,0 +1,58 @@
+## Foundation Stakeholder Update Template
+
+Use this template when generating the monthly Foundation Stakeholder Meeting update. Each workstream gets its own section. Adapt the number of workstreams based on what's active.
+
+---
+
+# Foundations Update — {Month} {Year}
+
+## {Workstream Name 1}
+
+**Outcome:** {One-sentence business goal — what we're trying to achieve}
+
+**Impact:** {Why it matters — player engagement, revenue, platform growth, creator experience}
+
+**Status:** {Current state — concrete progress, milestones hit, specific metrics. Use bullets for multiple items:}
+- {Progress item 1}
+- {Progress item 2}
+- {Progress item 3}
+
+---
+
+## {Workstream Name 2}
+
+**Outcome:** {Business goal}
+
+**Impact:** {Why it matters}
+
+**Status:**
+- {Progress items}
+
+---
+
+*(Repeat for each active workstream)*
+
+---
+
+## Later This Quarter / Looking Ahead
+
+- {Upcoming priority 1 — what, when, who}
+- {Upcoming priority 2}
+- {Upcoming priority 3}
+
+## Team Celebrations
+
+- {[Domain Tag] Achievement or win — include metrics where available}
+- {[Domain Tag] Achievement or win}
+
+## Resourcing & Availability
+
+- {OOF / travel / capacity notes relevant to LT awareness}
+
+## Risks & Blockers
+
+- {Risk or blocker needing LT attention — be specific about impact and ask}
+
+## Asks
+
+- {Decision or support needed from leadership}

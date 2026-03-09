@@ -1,0 +1,38 @@
+{
+  "id": "foundation-stakeholder",
+  "name": "Foundation Stakeholder Meeting",
+  "description": "Monthly leadership update for the Bedrock Platform Leadership Team. Aggregates workstream progress, team celebrations, risks, and forward-looking priorities.",
+  "cadence": "monthly",
+  "audience": "Bedrock Platform Leadership Team",
+  "lookbackDays": 30,
+  "dataSources": [
+    "loop-raw-notes",
+    "workiq-meetings",
+    "workiq-docs",
+    "ado-work-items",
+    "slack"
+  ],
+  "template": "foundation-stakeholder",
+  "voiceProfile": "default",
+  "outputTarget": "loop",
+  "sourceConfig": {
+    "slack": {
+      "channels": [],
+      "searchQueries": ["foundations", "bedrock platform"]
+    },
+    "ado": {
+      "organization": "",
+      "project": "",
+      "team": "",
+      "queryIds": []
+    },
+    "loop": {
+      "rawNotesPageId": "",
+      "outputPageId": ""
+    },
+    "workiq": {
+      "meetingKeywords": ["foundations", "stakeholder", "bedrock platform"],
+      "documentKeywords": ["foundations", "performance", "bedrock"]
+    }
+  }
+}

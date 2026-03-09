@@ -1,8 +1,8 @@
 {
     "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.3/schema.json",
     "version": "v1.3",
-    "name": "Foundations Stakeholder Update",
-    "description": "Generates monthly LT updates by pulling from meeting notes, ADO work items, and raw notes, then outputting to a Loop page.",
+    "name": "Stakeholder Update Agent",
+    "description": "Generates structured updates by aggregating meeting notes, work items, Slack discussions, and raw notes — then outputting to a Loop page. Configurable via profiles for any meeting type or cadence.",
     "instructions": "$[file('instruction.txt')]",
     "actions": [
         {
@@ -16,6 +16,10 @@
         {
             "id": "loopPagesPlugin",
             "file": "plugins/loopPagesPlugin.json"
+        },
+        {
+            "id": "slackPlugin",
+            "file": "plugins/slackPlugin.json"
         }
     ]
 }

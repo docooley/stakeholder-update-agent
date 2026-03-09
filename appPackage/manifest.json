@@ -14,12 +14,12 @@
     "outline": "outline.png"
   },
   "name": {
-    "short": "Foundations Update${{APP_NAME_SUFFIX}}",
-    "full": "Foundations Stakeholder Update Agent"
+    "short": "Stakeholder Update${{APP_NAME_SUFFIX}}",
+    "full": "Stakeholder Update Agent"
   },
   "description": {
-    "short": "Generates monthly LT updates for Foundations",
-    "full": "Agentic workflow that pulls from meeting notes, ADO work items, and raw notes to generate structured monthly leadership team updates, output to a Loop page."
+    "short": "Generates structured updates from multiple data sources",
+    "full": "Profile-driven agentic workflow that aggregates meeting notes, work items, Slack discussions, and raw notes to generate structured stakeholder updates, output to a Loop page. Configurable for any meeting type, cadence, or audience."
   },
   "accentColor": "#4F6BED",
   "composeExtensions": [],

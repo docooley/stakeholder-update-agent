@@ -1,0 +1,31 @@
+## Voice Profile: Example
+
+Copy this file, rename it, and customize it to match your writing style. The agent will use this profile to calibrate tone, structure, and language when generating updates.
+
+### Tone
+- Describe your overall communication style (e.g., formal, casual, direct, diplomatic)
+- Note any patterns your audience expects
+
+### Structure Patterns
+- How do you organize updates? (e.g., by workstream, by priority, by team)
+- Do you use specific framing? (e.g., Outcome/Impact/Status, STAR, situation/action/result)
+- Do you tag ownership? (e.g., `[Team Name]` prefixes)
+
+### Language Markers
+- What verbs do you naturally use? (e.g., "shipped", "landed", "unblocked")
+- Do you include metrics? How specific?
+- How do you reference timelines? (e.g., "this sprint", "by end of Q2", "next month")
+
+### Examples
+Paste 2-3 short excerpts from your own past updates here. The agent will use these as few-shot examples to match your voice:
+
+```
+[Paste excerpt 1 here]
+```
+
+```
+[Paste excerpt 2 here]
+```
+
+### What to Avoid
+- List phrases or patterns you don't want in your updates

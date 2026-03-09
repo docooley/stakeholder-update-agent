@@ -1,0 +1,30 @@
+## Example Template
+
+Copy this file, rename it to match your profile's `template` field, and customize the sections for your update format.
+
+---
+
+# {Update Title} — {Date/Period}
+
+## Section 1: {Name}
+
+- {Bullet point with key information}
+- {Another point}
+
+## Section 2: {Name}
+
+- {Content}
+
+## Section 3: {Name}
+
+- {Content}
+
+---
+
+### Template Tips
+
+- Match section names to what your audience expects
+- Use consistent formatting (bullets, bold labels, etc.)
+- Include placeholder tokens like `{Month}`, `{Date}`, `{Workstream Name}` — the agent will fill these in
+- Keep sections scannable — bullets over paragraphs
+- The agent will populate these sections from your configured data sources
